@@ -1,1 +1,2 @@
-IP: 127.0.0.1 | Threat: Decoy Access | Status: Blocked
+127.0.0.1 | LateralMovement | Risk:95
+127.0.0.1 | LateralMovement | Risk:100
