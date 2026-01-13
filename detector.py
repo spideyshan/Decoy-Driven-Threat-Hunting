@@ -35,24 +35,27 @@ while True:
         activity[ip].append(event)
         freq = len(activity[ip])
 
-        if freq >= LATERAL_THRESHOLD:
-            attack = "LateralMovement"
-        elif "CREDENTIAL" in event:
+        if "CREDENTIAL" in event:
             attack = "CredentialAttack"
+        elif freq >= LATERAL_THRESHOLD:
+            attack = "LateralMovement"
         elif freq >= RECON_THRESHOLD:
             attack = "Reconnaissance"
         else:
             continue
 
+
         risk = calculate_risk(freq, attack)
 
         with open(PROFILE_FILE, "a") as p:
             p.write(f"{ip} | {attack} | Risk:{risk}\n")
+            p.flush()
 
         if risk >= 70 and ip not in blocked:
             blocked.add(ip)
             with open(BLOCKED_FILE, "a") as b:
                 b.write(ip + "\n")
+                b.flush()
             print(f"🚨 BLOCKED {ip} | {attack} | Risk:{risk}")
 
     time.sleep(5)

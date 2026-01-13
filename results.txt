@@ -1,0 +1,5 @@
+Total Events: 3
+Detected Attacks: 3
+Precision (%): 100.0
+Recall (%): 100.0
+False Positive Rate (%): 0.0

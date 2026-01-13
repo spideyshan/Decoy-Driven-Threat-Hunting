@@ -1,2 +1,3 @@
-127.0.0.1 | LateralMovement | Risk:95
 127.0.0.1 | LateralMovement | Risk:100
+127.0.0.1 | LateralMovement | Risk:100
+127.0.0.1 | LateralMovement | Risk:95
